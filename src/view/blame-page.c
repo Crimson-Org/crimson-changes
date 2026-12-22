@@ -3,7 +3,7 @@
 
 #include "lang/en.h"
 #include "git/blame.h"
-#include "view/page-scroller.h"
+#include "common/widgets/top-button.h"
 #include "view/diff-view.h"
 #include "view/colours.h"
 #include "view/format.h"
@@ -188,7 +188,7 @@ static void read_blame(GitResult *result, gpointer data) {
 		G_CALLBACK(follow_selection), page);
 	GtkWidget *scroller = gtk_scrolled_window_new();
 	gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroller), page->view);
-	set_side_page_content(navigation_page, add_top_button(GTK_SCROLLED_WINDOW(scroller)));
+	set_side_page_content(navigation_page, add_top_button(GTK_SCROLLED_WINDOW(scroller), TEXT_TO_TOP_TOOLTIP));
 	g_object_unref(navigation_page);
 }
 

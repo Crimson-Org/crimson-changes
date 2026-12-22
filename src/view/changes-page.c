@@ -2,6 +2,7 @@
 
 #include "lang/en.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/top-button.h"
 #include "view/layout.h"
 #include "view/page-scroller.h"
 #include "view/card-list.h"

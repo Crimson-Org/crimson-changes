@@ -1,6 +1,7 @@
 #include <string.h>
 #include <adwaita.h>
 
+#include "common/widgets/top-button.h"
 #include "view/icons.h"
 #include "lang/en.h"
 #include "common/widgets/spacing.h"

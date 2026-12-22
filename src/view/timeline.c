@@ -4,10 +4,10 @@
 #include "lang/en.h"
 #include "common/widgets/spacing.h"
 #include "common/widgets/smooth-scroll.h"
+#include "common/widgets/top-button.h"
 #include "app/settings.h"
 #include "git/history.h"
 #include "graph/graph-view.h"
-#include "view/page-scroller.h"
 #include "view/format.h"
 #include "view/timeline-row.h"
 #include "view/timeline.h"
@@ -369,7 +369,7 @@ Timeline *create_timeline(TimelineChosen chosen, TimelinePressed pressed, Commit
 	g_signal_connect(adjustment, "value-changed", G_CALLBACK(read_further), timeline);
 	g_signal_connect(adjustment, "changed", G_CALLBACK(read_further), timeline);
 	timeline->box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-	gtk_box_append(GTK_BOX(timeline->box), add_top_button(GTK_SCROLLED_WINDOW(timeline->scroller)));
+	gtk_box_append(GTK_BOX(timeline->box), add_top_button(GTK_SCROLLED_WINDOW(timeline->scroller), TEXT_TO_TOP_TOOLTIP));
 	create_search_bar(timeline);
 	return timeline;
 }

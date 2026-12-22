@@ -594,22 +594,6 @@ statuspage.illustrated {
 	margin-top: 0;
 }
 
-/* The button back to the top keeps the page's large gap from the corner, clear of the scrollbar. Hidden, it waits a
- * little lower and smaller, and rises, grows and fades in when shown, sinking away the same way */
-.top-button {
-	margin: var(--spacing-large);
-	min-width: 44px;
-	min-height: 44px;
-	opacity: 0;
-	transform: translateY(12px) scale(0.85);
-	transition: opacity 220ms var(--ease-out), transform 320ms var(--ease-out);
-}
-
-.top-button.shown {
-	opacity: 1;
-	transform: none;
-}
-
 /* A branch's own actions read as a short menu under its name */
 .branch-action {
 	padding: var(--spacing-snug) var(--spacing-normal);
