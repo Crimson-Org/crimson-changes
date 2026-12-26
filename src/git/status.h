@@ -35,11 +35,10 @@ typedef struct {
 	char *upstream;
 	int ahead, behind;
 	gboolean has_upstream;
-	int stash_count;
 	GPtrArray *files;
 } Status;
 
-/* Reads `git status --porcelain=v2 -z --branch --show-stash` */
+/* Reads `git status --porcelain=v2 -z --branch` */
 Status *parse_status(const char *output, gsize length);
 void free_status(Status *status);
 

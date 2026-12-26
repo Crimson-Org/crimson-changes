@@ -2,6 +2,7 @@
 #include <adwaita.h>
 
 #include "lang/en.h"
+#include "git/features.h"
 #include "common/widgets/spacing.h"
 #include "view/chips.h"
 #include "view/layout.h"
@@ -462,7 +463,7 @@ static GtkWidget *create_menu_button(FileCard *card) {
 	g_menu_append(files, TEXT_COPY_PATH, ACTION_GROUP ".copy-path");
 	g_menu_append_section(menu, NULL, G_MENU_MODEL(files));
 	g_autoptr(GMenu) changes = g_menu_new();
-	if (card->side == SIDE_COMMIT)
+	if (card->side == SIDE_COMMIT && get_git_features()->can_restore)
 		g_menu_append(changes, TEXT_RESTORE_VERSION, ACTION_GROUP ".restore");
 	if (card->side == SIDE_UNSTAGED)
 		g_menu_append(changes, TEXT_DISCARD_CHANGES, ACTION_GROUP ".discard");

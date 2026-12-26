@@ -91,7 +91,7 @@ static void create_named(const char *name, gpointer data) {
 		const char *arguments[] = {"tag", name, request->commit, NULL};
 		run_menu_command(request->window, arguments, NULL, TEXT_TAG_FAILED, TEXT_TAG_MADE);
 	} else {
-		const char *arguments[] = {"switch", "-c", name, request->commit, NULL};
+		const char *arguments[] = {"checkout", "-b", name, request->commit, NULL};
 		run_menu_command(request->window, arguments, NULL, TEXT_BRANCH_FAILED, NULL);
 	}
 }
@@ -120,7 +120,7 @@ static void new_tag(GSimpleAction *action, GVariant *parameter, gpointer data) {
 
 static void switch_to_commit(GSimpleAction *action, GVariant *parameter, gpointer data) {
 	CommitMenu *menu = data;
-	const char *arguments[] = {"switch", "--detach", menu->commit->hash, NULL};
+	const char *arguments[] = {"checkout", "--detach", menu->commit->hash, NULL};
 	run_menu_command(menu->window, arguments, NULL, TEXT_SWITCH_FAILED, TEXT_SWITCHED_TO_COMMIT);
 }
 

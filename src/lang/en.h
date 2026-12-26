@@ -78,6 +78,8 @@
 #define TEXT_BARE_DESCRIPTION "This repository has no work folder, only history for others to use."
 #define TEXT_NO_GIT_TITLE "Git Is Not Installed"
 #define TEXT_NO_GIT_DESCRIPTION "Crimson Changes needs Git. Install Git with your system's package manager, then open the folder again."
+#define TEXT_OLD_GIT_TITLE "Git Is Too Old"
+#define TEXT_OLD_GIT_DESCRIPTION "Crimson Changes needs Git 2.13 or newer. Update Git, then open the folder again."
 #define TEXT_FOLDER_MISSING "The folder was moved or deleted."
 #define TEXT_OPEN_FAILED_TITLE "Could Not Open This Folder"
 

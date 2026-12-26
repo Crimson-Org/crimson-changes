@@ -6,6 +6,8 @@
 
 #define VERSION_MARK "git version "
 #define MAJOR_VERSION 2
+#define OLDEST_MINOR 13
+#define RESTORE_MINOR 23
 #define REWORD_MINOR 54
 #define DROP_MINOR 56
 #define DELETE_MERGED_MINOR 56
@@ -42,6 +44,9 @@ const GitFeatures *get_git_features(void) {
 	g_autofree char *text = get_git_output_text(result);
 	free_git_result(result);
 	read_git_version(text, &features.major, &features.minor);
+	/* A git that does not even tell its version says what is wrong with it when it is used */
+	features.is_supported = features.major == 0 || is_at_least(OLDEST_MINOR);
+	features.can_restore = is_at_least(RESTORE_MINOR);
 	features.can_reword = is_at_least(REWORD_MINOR);
 	features.can_drop = is_at_least(DROP_MINOR);
 	features.can_delete_merged = is_at_least(DELETE_MERGED_MINOR);

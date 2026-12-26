@@ -149,10 +149,10 @@ void stage_file(Window *window, const DiffFile *file) {
 
 void unstage_file(Window *window, const DiffFile *file) {
 	/* Before the first commit there is nothing to restore from, so the file only leaves the staging area */
-	const char *restore[] = {"restore", "--staged", NULL};
+	const char *reset[] = {"reset", "-q", NULL};
 	const char *remove[] = {"rm", "--cached", "-r", "-q", NULL};
 	gboolean has_commits = has_repository_commits(get_window_repository(window));
-	g_autoptr(GPtrArray) arguments = build_arguments(has_commits ? restore : remove, file);
+	g_autoptr(GPtrArray) arguments = build_arguments(has_commits ? reset : remove, file);
 	run_action(window, TEXT_UNSTAGE_FAILED, (const char *const *)arguments->pdata, NULL, NULL);
 }
 
@@ -197,7 +197,7 @@ void discard_file(Window *window, const DiffFile *file) {
 	}
 	g_autofree char *text = g_strdup_printf(TEXT_DISCARDED_FILE, get_path_name(file->path));
 	ActionRequest *request = create_undoable_request(window, TEXT_DISCARD_FAILED, text, file->path);
-	const char *start[] = {"restore", "--worktree", NULL};
+	const char *start[] = {"checkout", NULL};
 	g_autoptr(GPtrArray) arguments = build_arguments(start, file);
 	run_action(window, NULL, (const char *const *)arguments->pdata, NULL, request);
 }
@@ -248,9 +248,9 @@ void stage_all(Window *window) {
 
 void unstage_all(Window *window) {
 	gboolean has_commits = has_repository_commits(get_window_repository(window));
-	const char *restore[] = {"restore", "--staged", ":/", NULL};
+	const char *reset[] = {"reset", "-q", "--", ":/", NULL};
 	const char *remove[] = {"rm", "--cached", "-r", "-q", ":/", NULL};
-	run_action(window, TEXT_UNSTAGE_FAILED, has_commits ? restore : remove, NULL, NULL);
+	run_action(window, TEXT_UNSTAGE_FAILED, has_commits ? reset : remove, NULL, NULL);
 }
 
 
@@ -306,7 +306,7 @@ void discard_all(Window *window) {
 		if (file->kind == CHANGE_UNTRACKED)
 			g_ptr_array_add(discard->new_files, g_build_filename(get_repository_folder(repository), file->path, NULL));
 	}
-	const char *arguments[] = {"restore", "--worktree", ":/", NULL};
+	const char *arguments[] = {"checkout", "--", ":/", NULL};
 	run_repository_command(repository, arguments, NULL, trash_new_files, discard);
 }
 

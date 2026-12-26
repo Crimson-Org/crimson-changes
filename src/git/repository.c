@@ -2,6 +2,7 @@
 
 #include <glib/gstdio.h>
 
+#include "git/features.h"
 #include "git/repository.h"
 #include "git/watch.h"
 
@@ -13,6 +14,7 @@
 #define MOST_READ_NEW_FILES 400
 #define UNTRACKED_PATH_KEY "path"
 #define CONFIG_FILE "config"
+#define COMMON_FOLDER_FILE "commondir"
 #define REMOTE_SECTION "[remote "
 
 struct _Repository {
@@ -116,22 +118,33 @@ typedef struct {
 } FindRequest;
 
 
+/* A linked work tree keeps its branches in the main repository's folder, which this file of its own names */
+static char *find_common_folder(const char *git_folder) {
+	g_autofree char *link = g_build_filename(git_folder, COMMON_FOLDER_FILE, NULL);
+	g_autofree char *common_folder = NULL;
+	if (!g_file_get_contents(link, &common_folder, NULL, NULL))
+		return g_strdup(git_folder);
+	return g_canonicalize_filename(g_strchomp(common_folder), git_folder);
+}
+
+
 static void report_found(GitResult *result, gpointer data) {
 	FindRequest *request = data;
 	if (!has_git_succeeded(result)) {
 		g_autofree char *message = get_git_error_summary(result);
+		/* Older versions start their errors with a capital letter */
+		g_autofree char *error = g_ascii_strdown(result->error, -1);
 		FindResult kind = result->exit_status < 0 ? FIND_REPOSITORY_NO_GIT :
-			strstr(result->error, NOT_REPOSITORY_MARK) ? FIND_REPOSITORY_NONE :
-			strstr(result->error, BARE_MARK) ? FIND_REPOSITORY_BARE : FIND_REPOSITORY_FAILED;
+			strstr(error, NOT_REPOSITORY_MARK) ? FIND_REPOSITORY_NONE :
+			strstr(error, BARE_MARK) ? FIND_REPOSITORY_BARE : FIND_REPOSITORY_FAILED;
 		request->found(NULL, kind, message, request->data);
 	} else {
 		g_autofree char *text = get_git_output_text(result);
 		g_auto(GStrv) lines = g_strsplit(text, "\n", -1);
 		Repository *repository = g_object_new(TYPE_REPOSITORY, NULL);
 		repository->folder = g_strdup(lines[0]);
-		repository->git_folder = g_strdup(lines[0] && lines[1] ? lines[1] : lines[0]);
-		/* A linked work tree keeps its branches in the main repository's folder */
-		repository->common_folder = g_strdup(lines[0] && lines[1] && lines[2] ? lines[2] : repository->git_folder);
+		repository->git_folder = g_canonicalize_filename(lines[0] && lines[1] ? lines[1] : lines[0], request->path);
+		repository->common_folder = find_common_folder(repository->git_folder);
 		repository->name = g_path_get_basename(repository->folder);
 		request->found(repository, FIND_REPOSITORY_FOUND, NULL, request->data);
 		g_object_unref(repository);
@@ -157,8 +170,13 @@ void find_repository(const char *path, RepositoryFound found, gpointer data) {
 		report_found(&result, request);
 		return;
 	}
-	const char *arguments[] = {"rev-parse", "--path-format=absolute", "--show-toplevel", "--git-dir",
-		"--git-common-dir", NULL};
+	if (!get_git_features()->is_supported) {
+		request->found(NULL, FIND_REPOSITORY_OLD_GIT, NULL, request->data);
+		g_free(request->path);
+		g_free(request);
+		return;
+	}
+	const char *arguments[] = {"rev-parse", "--show-toplevel", "--git-dir", NULL};
 	run_git(request->path, arguments, NULL, report_found, request);
 }
 
@@ -456,8 +474,7 @@ static void load_changes(Repository *repository) {
 	repository->wants_changes_again = FALSE;
 	ChangesLoad *load = g_new0(ChangesLoad, 1);
 	load->repository = g_object_ref(repository);
-	const char *arguments[] = {"status", "--porcelain=v2", "-z", "--branch", "--show-stash", "--untracked-files=all",
-		NULL};
+	const char *arguments[] = {"status", "--porcelain=v2", "-z", "--branch", "--untracked-files=all", NULL};
 	GitOptions options = {.cancellable = repository->cancellable};
 	run_git(repository->folder, arguments, &options, read_status, load);
 }

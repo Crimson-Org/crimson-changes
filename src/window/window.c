@@ -370,6 +370,10 @@ static void report_found(Repository *repository, FindResult result, const char *
 			close_current_repository(window);
 			show_problem(window, TEXT_NO_GIT_TITLE, TEXT_NO_GIT_DESCRIPTION);
 			break;
+		case FIND_REPOSITORY_OLD_GIT:
+			close_current_repository(window);
+			show_problem(window, TEXT_OLD_GIT_TITLE, TEXT_OLD_GIT_DESCRIPTION);
+			break;
 		case FIND_REPOSITORY_MISSING:
 			close_current_repository(window);
 			forget_recent_repository(request->path);

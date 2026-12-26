@@ -47,6 +47,8 @@ typedef enum {
 	/* A repository without a work folder, which has no files to show */
 	FIND_REPOSITORY_BARE,
 	FIND_REPOSITORY_NO_GIT,
+	/* The installed git lacks commands that everything here needs */
+	FIND_REPOSITORY_OLD_GIT,
 	/* The folder is gone, such as a recent folder that was moved */
 	FIND_REPOSITORY_MISSING,
 	FIND_REPOSITORY_FAILED,

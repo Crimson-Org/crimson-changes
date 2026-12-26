@@ -304,7 +304,7 @@ static void fill_lists(BranchButton *button) {
 static void switch_to(BranchButton *button, const char *name) {
 	gtk_popover_popdown(GTK_POPOVER(button->popover));
 	g_autofree char *success = g_strdup_printf(TEXT_SWITCHED_TO, name);
-	const char *arguments[] = {"switch", name, NULL};
+	const char *arguments[] = {"checkout", name, "--", NULL};
 	run_branch_command(button, arguments, TEXT_SWITCH_FAILED, success);
 }
 
@@ -328,7 +328,7 @@ static void choose_remote(GtkListBox *list, GtkListBoxRow *row, BranchButton *bu
 	}
 	gtk_popover_popdown(GTK_POPOVER(button->popover));
 	g_autofree char *success = g_strdup_printf(TEXT_SWITCHED_TO, name);
-	const char *arguments[] = {"switch", "--track", name, NULL};
+	const char *arguments[] = {"checkout", "--track", name, NULL};
 	run_branch_command(button, arguments, TEXT_SWITCH_FAILED, success);
 }
 
@@ -368,7 +368,7 @@ static void change_search(BranchButton *button) {
 
 static void create_named(const char *name, gpointer data) {
 	BranchButton *button = data;
-	const char *arguments[] = {"switch", "-c", name, NULL};
+	const char *arguments[] = {"checkout", "-b", name, NULL};
 	g_autofree char *success = g_strdup_printf(TEXT_SWITCHED_TO, name);
 	run_branch_command(button, arguments, TEXT_BRANCH_FAILED, success);
 }

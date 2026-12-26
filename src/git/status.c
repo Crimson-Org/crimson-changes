@@ -51,8 +51,7 @@ static void read_header(Status *status, const char *line) {
 		status->ahead = abs(atoi(counts));
 		const char *behind = strchr(counts, ' ');
 		status->behind = behind ? abs(atoi(behind + 1)) : 0;
-	} else if (g_str_has_prefix(line, "stash "))
-		status->stash_count = atoi(line + strlen("stash "));
+	}
 }
 
 
