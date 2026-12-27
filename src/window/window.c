@@ -6,6 +6,7 @@
 #include "common/widgets/panes.h"
 #include "common/widgets/sidebar-width.h"
 #include "common/widgets/spacing.h"
+#include "common/widgets/toasts.h"
 #include "common/window/file-drop.h"
 #include "common/window/navigation.h"
 #include "app/settings.h"
@@ -117,9 +118,7 @@ static void follow_page(GtkStack *pages, GParamSpec *spec, Window *window) {
 /* Toasts */
 
 void show_toast(Window *window, const char *text) {
-	AdwToast *toast = adw_toast_new(text);
-	adw_toast_set_use_markup(toast, FALSE);
-	adw_toast_overlay_add_toast(window->toasts, toast);
+	adw_toast_overlay_add_toast(window->toasts, create_message_toast(text));
 }
 
 
