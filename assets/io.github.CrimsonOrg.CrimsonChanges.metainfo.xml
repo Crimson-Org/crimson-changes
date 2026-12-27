@@ -8,12 +8,10 @@
 	<description>
 		<p>A viewer for Git repositories that shows the changes not yet saved as a commit, the recent history and every branch, and can stage, commit, restore and blame.</p>
 	</description>
-	<developer id="io.github.CrimsonOrg">
+	<developer id="io.github.crimsonorg">
 		<name>Crimson</name>
 	</developer>
-	<releases>
-		<release version="0.1.0" date="2026-11-06"/>
-	</releases>
+	<url type="homepage">https://github.com/Crimson-Org/crimson-changes</url>
 	<launchable type="desktop-id">io.github.CrimsonOrg.CrimsonChanges.desktop</launchable>
 	<provides>
 		<binary>crimson-changes</binary>
